@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rincón de la Bruja - Tienda de Brujería y Esoterismo</title>
+    <style>
+        /* Variables de colores y fuentes */
+        :root {
+            --color-primary: #2C1A1D; /* Negro violáceo */
+            --color-secondary: #5D2E46; /* Borgoña oscuro */
+            --color-accent: #B76D68; /* Rosa terroso */
+            --color-highlight: #D4AF37; /* Dorado */
+            --color-light: #F8F4E3; /* Beige claro */
+            --color-dark: #1A0F11; /* Negro profundo */
+            --color-text: #E8D8C7; /* Texto crema */
+            --font-heading: 'MedievalSharp', cursive;
+            --font-body: 'Crimson Text', serif;
+        }
+        
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-dark);
+            color: var(--color-text);
+            line-height: 1.6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231A0F11"/><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="%232C1A1D" stroke-width="2" fill="none"/></svg>');
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-dark));
+            color: var(--color-text);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid var(--color-highlight);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(93, 46, 70, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .logo-container {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            letter-spacing: 3px;
+            color: var(--color-highlight);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 10px;
+            color: var(--color-accent);
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-light);
+        }
+        
+        /* Navegación */
+        nav {
+            background-color: var(--color-primary);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--color-secondary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-highlight);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--color-highlight);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Sección Hero */
+        .hero {
+            background-image: linear-gradient(rgba(26, 15, 17, 0.8), rgba(44, 26, 29, 0.8)), 
+                              url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            color: var(--color-highlight);
+        }
+        
+        .hero-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--color-light);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-highlight);
+            color: var(--color-dark);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+        
+        /* Secciones de contenido */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--color-highlight);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--color-accent);
+            margin: 15px auto;
+        }
+        
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--color-accent);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--color-highlight);
+            color: var(--color-dark);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .product-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--color-highlight);
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--color-accent);
+        }
+        
+        .product-description {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--color-text);
+        }
+        
+        .btn-add-to-cart {
+            background-color: var(--color-accent);
+            color: var(--color-dark);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-add-to-cart:hover {
+            background-color: var(--color-highlight);
+        }
+        
+        /* Categorías */
+        .categories {
+            background-color: var(--color-primary);
+            padding: 60px 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-card {
+            background: linear-gradient(to bottom, var(--color-secondary), var(--color-primary));
+            border-radius: 10px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--color-accent);
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--color-highlight);
+        }
+        
+        .category-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-text);
+        }
+        
+        /* Ofertas especiales */
+        .special-offers {
+            background: linear-gradient(to bottom, var(--color-dark), var(--color-primary));
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .offer-card {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--color-highlight);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .offer-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .offer-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Testimonios */
+        .testimonials {
+            background-color: var(--color-primary);
+            padding: 80px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(to bottom, var(--color-secondary), var(--color-primary));
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+            border: 1px solid var(--color-accent);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 4rem;
+            color: var(--color-highlight);
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            text-align: right;
+            color: var(--color-highlight);
+        }
+        
+        /* Contacto */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            color: var(--color-highlight);
+            font-size: 1.2rem;
+        }
+        
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            background-color: rgba(37, 211, 102, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #25D366;
+        }
+        
+        .whatsapp-icon {
+            font-size: 2rem;
+            color: #25D366;
+            margin-right: 15px;
+        }
+        
+        .whatsapp-info h4 {
+            color: var(--color-highlight);
+            margin-bottom: 5px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: var(--color-primary);
+            border: 1px solid var(--color-accent);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            color: var(--color-text);
+        }
+        
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--color-text);
+            opacity: 0.7;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-text);
+            padding: 50px 0 20px;
+            border-top: 2px solid var(--color-highlight);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 20px;
+            color: var(--color-highlight);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--color-text);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-highlight);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 175, 55, 0.2);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--color-text);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--color-highlight);
+            color: var(--color-dark);
+            transform: translateY(-5px);
+        }
+        
+        .newsletter-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: var(--color-primary);
+            border: 1px solid var(--color-accent);
+            border-radius: 5px;
+            color: var(--color-text);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            font-size: 0.9rem;
+            color: var(--color-accent);
+        }
+        
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-link {
+                margin: 5px 0;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+        }
+    </style>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="logo">EL RINCÓN DE LA BRUJA</h1>
+                <p class="subtitle">Tienda de Brujería y Esoterismo</p>
+            </div>
+            <p class="tagline">Productos auténticos para rituales, hechizos y conexión espiritual. Envíos a todo el país.</p>
+        </div>
+    </header>
+    
+    <!-- Navegación -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#inicio" class="nav-link">Inicio</a>
+            <a href="#productos" class="nav-link">Productos</a>
+            <a href="#categorias" class="nav-link">Categorías</a>
+            <a href="#ofertas" class="nav-link">Ofertas</a>
+            <a href="#testimonios" class="nav-link">Testimonios</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+    </nav>
+    
+    <!-- Sección Hero -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h2 class="hero-title">Descubre el poder de la magia</h2>
+            <p class="hero-text">Los ingredientes y herramientas más auténticos para tus rituales y prácticas espirituales. Calidad garantizada y envío discreto.</p>
+            <a href="#contacto" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+        </div>
+    </section>
+    
+    <!-- Productos destacados -->
+    <section id="productos">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1545569341-9c0d4d3dc95a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <span class="product-badge">Nuevo</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Kit Iniciación Wicca</h3>
+                        <p class="product-description">Todo lo necesario para comenzar tu camino en la Wicca. Incluye velas, incienso, piedras y guía.</p>
+                        <div class="product-price">$24.990</div>
+                        <button class="btn-add-to-cart" onclick="consultarProducto('Kit Iniciación Wicca', 24990)">Consultar por WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1518834107812-67d2ce9e4bb1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <span class="product-badge">Más Vendido</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Velas de Ritual Negras</h3>
+                        <p class="product-description">Pack de 7 velas negras de cera de abeja para protección y eliminar energías negativas.</p>
+                        <div class="product-price">$12.500</div>
+                        <button class="btn-add-to-cart" onclick="consultarProducto('Velas de Ritual Negras', 12500)">Consultar por WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <span class="product-badge">Oferta</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Aceite de Unción Sagrado</h3>
+                        <p class="product-description">Mezcla especial de aceites esenciales para rituales de purificación y consagración.</p>
+                        <div class="product-price">$8.900</div>
+                        <button class="btn-add-to-cart" onclick="consultarProducto('Aceite de Unción Sagrado', 8900)">Consultar por WhatsApp</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1594736797933-d0e013c6c0d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+                        <span class="product-badge">Nuevo</span>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tarot de los Bosques</h3>
+                        <p class="product-description">Mazo de tarot con ilustraciones místicas y guía de interpretación incluida.</p>
+                        <div class="product-price">$18.750</div>
+                        <button class="btn-add-to-cart" onclick="consultarProducto('Tarot de los Bosques', 18750)">Consultar por WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categorías -->
+    <section class="categories" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Categorías</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="consultarCategoria('Velas e Inciensos')">
+                    <div class="category-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="category-title">Velas e Inciensos</h3>
+                </div>
+                <div class="category-card" onclick="consultarCategoria('Cristales y Piedras')">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="category-title">Cristales y Piedras</h3>
+                </div>
+                <div class="category-card" onclick="consultarCategoria('Hierbas y Resinas')">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="category-title">Hierbas y Resinas</h3>
+                </div>
+                <div class="category-card" onclick="consultarCategoria('Libros y Tarot')">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="category-title">Libros y Tarot</h3>
+                </div>
+                <div class="category-card" onclick="consultarCategoria('Aceites y Pociones')">
+                    <div class="category-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="category-title">Aceites y Pociones</h3>
+                </div>
+                <div class="category-card" onclick="consultarCategoria('Amuletos y Talismanes')">
+                    <div class="category-icon">
+                        <i class="fas fa-hat-wizard"></i>
+                    </div>
+                    <h3 class="category-title">Amuletos y Talismanes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Ofertas especiales -->
+    <section class="special-offers" id="ofertas">
+        <div class="container">
+            <h2 class="section-title">Oferta Especial</h2>
+            <div class="offer-card">
+                <h3 class="offer-title">Luna Llena de Octubre</h3>
+                <p class="offer-text">Aprovecha nuestro descuento del 20% en todos los productos de cristales y piedras durante esta poderosa luna llena. Usa el código: <strong>LUNA2023</strong></p>
+                <a href="#contacto" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Consultar Ofertas
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonios -->
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <h2 class="section-title">Testimonios</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Los productos son de excelente calidad. El envío fue rápido y discreto. Las velas negras han funcionado perfectamente para mis rituales de protección."</p>
+                    <p class="testimonial-author">- Luna S.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Compré el kit de iniciación y ha sido exactamente lo que necesitaba. La guía incluida es muy completa y los materiales son auténticos. ¡Totalmente recomendado!"</p>
+                    <p class="testimonial-author">- Alejandro M.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"El aceite de unción sagrado tiene un aroma increíble y una energía muy potente. Noté la diferencia desde el primer uso en mis rituales."</p>
+                    <p class="testimonial-author">- Cassandra R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <p>Calle del Misterio #456, Barrio Esotérico, Ciudad</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock contact-icon"></i>
+                            <p>Lunes a Sábado: 10:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="whatsapp-contact">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="whatsapp-info">
+                            <h4>Ventas por WhatsApp</h4>
+                            <p>+1 (555) 123-4567</p>
+                            <p>Consulta disponibilidad, precios y envíos</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Síguenos en redes sociales</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Consulta Personalizada</h3>
+                    <p>Completa el formulario y te contactaremos por WhatsApp</p>
+                    <form id="whatsappForm">
+                        <input type="text" id="nombre" placeholder="Nombre completo" required>
+                        <input type="tel" id="telefono" placeholder="Número de WhatsApp" required>
+                        <select id="consulta" required>
+                            <option value="" disabled selected>Motivo de consulta</option>
+                            <option value="producto">Consulta sobre producto</option>
+                            <option value="envio">Consulta sobre envío</option>
+                            <option value="ritual">Asesoría para ritual</option>
+                            <option value="personalizada">Consulta personalizada</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                        <textarea id="mensaje" placeholder="Describe tu consulta o el producto que te interesa" required></textarea>
+                        <button type="button" class="btn btn-whatsapp" onclick="enviarWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pie de página -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>El Rincón de la Bruja</h3>
+                    <p>Tu tienda de confianza para productos de brujería, Wicca y esoterismo. Calidad, autenticidad y discreción garantizadas.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <div class="footer-links">
+                        <a href="#inicio">Inicio</a>
+                        <a href="#productos">Productos</a>
+                        <a href="#categorias">Categorías</a>
+                        <a href="#ofertas">Ofertas</a>
+                        <a href="#testimonios">Testimonios</a>
+                        <a href="#contacto">Contacto</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Categorías</h3>
+                    <div class="footer-links">
+                        <a href="#" onclick="consultarCategoria('Velas e Inciensos')">Velas e Inciensos</a>
+                        <a href="#" onclick="consultarCategoria('Cristales y Piedras')">Cristales y Piedras</a>
+                        <a href="#" onclick="consultarCategoria('Hierbas y Resinas')">Hierbas y Resinas</a>
+                        <a href="#" onclick="consultarCategoria('Libros y Tarot')">Libros y Tarot</a>
+                        <a href="#" onclick="consultarCategoria('Aceites y Pociones')">Aceites y Pociones</a>
+                        <a href="#" onclick="consultarCategoria('Amuletos y Talismanes')">Amuletos y Talismanes</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto Rápido</h3>
+                    <p>¿Tienes preguntas? Escríbenos directamente:</p>
+                    <a href="https://wa.me/15551234567?text=Hola,%20me%20interesa%20realizar%20una%20consulta%20sobre%20sus%20productos" class="btn btn-whatsapp" style="width: 100%; margin-top: 10px;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 El Rincón de la Bruja. Todos los derechos reservados. | <a href="#" style="color: var(--color-accent);">Política de Privacidad</a> | <a href="#" style="color: var(--color-accent);">Términos y Condiciones</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/15551234567?text=Hola,%20me%20interesa%20realizar%20una%20consulta%20sobre%20sus%20productos" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Número de WhatsApp (reemplazar con el número real)
+        const whatsappNumber = "15551234567";
+        
+        // Función para consultar por un producto específico
+        function consultarProducto(nombreProducto, precio) {
+            const mensaje = `Hola, me interesa el producto: ${nombreProducto} - Precio: $${precio.toLocaleString()}. ¿Podrían darme más información?`;
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+        
+        // Función para consultar por una categoría
+        function consultarCategoria(nombreCategoria) {
+            const mensaje = `Hola, me interesan los productos de la categoría: ${nombreCategoria}. ¿Podrían enviarme información?`;
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+        
+        // Función para enviar el formulario por WhatsApp
+        function enviarWhatsApp() {
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const consulta = document.getElementById('consulta').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            if (!nombre || !telefono || !consulta || !mensaje) {
+                alert('Por favor, completa todos los campos del formulario.');
+                return;
+            }
+            
+            const texto = `Consulta desde la web:\n\nNombre: ${nombre}\nTeléfono: ${telefono}\nMotivo: ${consulta}\nMensaje: ${mensaje}`;
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+            
+            // Limpiar el formulario después de enviar
+            document.getElementById('whatsappForm').reset();
+        }
+        
+        // Función para consulta general
+        function consultaGeneral() {
+            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hola, me gustaría hacer una consulta general sobre sus productos.')}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
